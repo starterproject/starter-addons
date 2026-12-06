@@ -1,0 +1,153 @@
+# Italian translations for starter-addons package.
+# Copyright (C) 2026 Christian Brunello
+# This file is distributed under the same license as the starter-addons package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: starter-addons 0.1.0\n"
+"Report-Msgid-Bugs-To: startercontroller@gmail.com\n"
+"POT-Creation-Date: 2026-11-15 13:30+0100\n"
+"PO-Revision-Date: 2026-11-15 13:30+0100\n"
+"Last-Translator: Christian Brunello <brncrs@gmail.com>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: starter-core/tools/starter-db.c:61
+msgid "parse error"
+msgstr "errore di analisi"
+
+#: starter-core/tools/starter-db.c:139
+msgid "MySQL host"
+msgstr "host MySQL"
+
+#: starter-core/tools/starter-db.c:141
+msgid "MySQL port"
+msgstr "porta MySQL"
+
+#: starter-core/tools/starter-db.c:143
+msgid "MySQL user"
+msgstr "utente MySQL"
+
+#: starter-core/tools/starter-db.c:145
+msgid "MySQL password"
+msgstr "password MySQL"
+
+#: starter-core/tools/starter-db.c:147
+msgid "MySQL database name"
+msgstr "nome database MySQL"
+
+#: starter-core/tools/starter-db.c:149
+msgid "Output format: table, csv, json, xml"
+msgstr "Formato di output: table, csv, json, xml"
+
+#: starter-core/tools/starter-db.c:151
+msgid "Run statements and exit"
+msgstr "Esegue le istruzioni ed esce"
+
+#: starter-core/tools/starter-db.c:153
+msgid "Run statements from file"
+msgstr "Esegue le istruzioni da file"
+
+#: starter-core/tools/starter-db.c:155
+msgid "Print version information and exit"
+msgstr "Stampa le informazioni di versione ed esce"
+
+#: starter-core/tools/starter-db.c:168
+msgid "- explore STARTER plant database"
+msgstr "- esplora il database dell'impianto STARTER"
+
+#: starter-core/tools/starter-db.c:193 starter-core/tools/parse.y:94
+msgid "unknown format"
+msgstr "formato sconosciuto"
+
+#: starter-core/tools/starter-db.c:205 starter-core/tools/starter-db.c:224
+#: starter-core/tools/starter-db.c:249
+msgid "failed"
+msgstr "fallito"
+
+#: starter-core/tools/starter-db.c:242
+msgid "read failed"
+msgstr "lettura fallita"
+
+#: starter-core/tools/starter-db-exec.c:327
+msgid "Commands:"
+msgstr "Comandi:"
+
+#: starter-core/tools/starter-db-exec.c:340
+msgid "Keywords are English; messages follow the locale (gettext)."
+msgstr "Le parole chiave sono in inglese; i messaggi seguono la locale (gettext)."
+
+#: starter-core/tools/starter-db-exec.c:344
+msgid ""
+"DUMP SERVICES|STATS|INPUTS|OUTPUTS [MATCHING /regex/|\"sub\"]\n"
+"  [WITH STATS] [WITH LABELS] [WITH HISTORY] [SINCE t] [UNTIL t] [LAST n];"
+msgstr ""
+"DUMP SERVICES|STATS|INPUTS|OUTPUTS [MATCHING /regex/|\"sub\"]\n"
+"  [WITH STATS] [WITH LABELS] [WITH HISTORY] [SINCE t] [UNTIL t] [LAST n];"
+
+#: starter-core/tools/starter-db-exec.c:347
+msgid "READ INPUT|OUTPUT \"name\" [SINCE t] [UNTIL t] [LAST n];"
+msgstr "READ INPUT|OUTPUT \"name\" [SINCE t] [UNTIL t] [LAST n];"
+
+#: starter-core/tools/starter-db-exec.c:349
+msgid ""
+"SET HOST|USER|PASSWORD|DATABASE \"...\"; SET PORT n; SET FORMAT table|csv|"
+"json|xml;"
+msgstr ""
+"SET HOST|USER|PASSWORD|DATABASE \"...\"; SET PORT n; SET FORMAT table|csv|"
+"json|xml;"
+
+#: starter-core/tools/starter-db-exec.c:351
+#, c-format
+msgid "No help for '%s'. Try HELP;\n"
+msgstr "Nessun aiuto per '%s'. Provare HELP;\n"
+
+#: starter-core/tools/starter-db-exec.c:406
+msgid "connected"
+msgstr "connesso"
+
+#: starter-core/tools/starter-db-exec.c:410
+msgid "disconnected"
+msgstr "disconnesso"
+
+#: starter-core/tools/starter-db-exec.c:422
+#, c-format
+msgid "ok (server %s)\n"
+msgstr "ok (server %s)\n"
+
+#: starter-core/tools/starter-db-exec.c:831
+msgid "internal: unknown statement"
+msgstr "interno: istruzione sconosciuta"
+
+#: starter-core/tools/starter-db-session.c:146
+msgid "missing database host (SET HOST or --host / gsettings)"
+msgstr "host del database mancante (SET HOST oppure --host / gsettings)"
+
+#: starter-core/tools/starter-db-session.c:152
+msgid "missing database port (SET PORT or --port / gsettings)"
+msgstr "porta del database mancante (SET PORT oppure --port / gsettings)"
+
+#: starter-core/tools/starter-db-session.c:158
+msgid "missing database user (SET USER or --user / gsettings)"
+msgstr "utente del database mancante (SET USER oppure --user / gsettings)"
+
+#: starter-core/tools/starter-db-session.c:165
+msgid "missing database password (SET PASSWORD or --password / gsettings)"
+msgstr "password del database mancante (SET PASSWORD oppure --password / gsettings)"
+
+#: starter-core/tools/starter-db-session.c:172
+msgid "missing database name (SET DATABASE or --database / gsettings)"
+msgstr "nome del database mancante (SET DATABASE oppure --database / gsettings)"
+
+#: starter-core/tools/starter-db-session.c:193
+msgid "mysql_init failed"
+msgstr "mysql_init fallito"
+
+#: starter-core/tools/starter-db-session.c:201
+#, c-format
+msgid "connect failed: %s"
+msgstr "connessione fallita: %s"

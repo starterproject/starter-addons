@@ -1,0 +1,6 @@
+tools/
+
+Reserved for future starter-configurable-adapter helper programs installed
+under $bindir.
+
+No adapter tools are shipped in this package yet.

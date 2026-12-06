@@ -1,0 +1,11 @@
+starter-addons NEWS — User visible changes
+
+* Version 0.1.0 (2026-11-15) [Christian Brunello]
+
+- First release of starter-addons: destination/category helpers for
+  starter-core, starter-configurable-service, and
+  starter-configurable-adapter.
+- Tools: current-time, sun-position, starter-db (plant query language).
+- Executables GPL-3+; libraries/plugins LGPL-3+ when shipped.
+- GNU gettext (domain starter-addons); Autotools dist-xz; Texinfo manual.
+

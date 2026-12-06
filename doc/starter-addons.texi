@@ -1,0 +1,589 @@
+\input texinfo
+@c -*-texinfo-*-
+@setfilename starter-addons.info
+@settitle STARTER Add-ons
+@include version.texi
+
+@paragraphindent 0
+
+@copying
+This manual is for starter-addons (version @value{VERSION}),
+destination-scoped helpers and (future) out-of-tree plugins for
+@acronym{STARTER} packages.
+
+Copyright @copyright{} 2026 Christian Brunello
+
+@quotation
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation;
+with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
+A copy of the license is included in the section entitled ``GNU Free
+Documentation License''.
+@end quotation
+@end copying
+
+@dircategory System Administration
+@direntry
+* STARTER Add-ons: (starter-addons).  Helpers and plugins for STARTER.
+@end direntry
+
+@titlepage
+@title STARTER Add-ons
+@subtitle Version @value{VERSION}
+@subtitle Destination-scoped tools and plugins
+@author Christian Brunello
+@page
+@vskip 0pt plus 1filll
+@insertcopying
+@end titlepage
+
+@ifnottex
+@node Top
+@top STARTER Add-ons
+@insertcopying
+@end ifnottex
+
+@contents
+
+@menu
+* Introduction::
+* Layout::
+* Components::
+* Core Tools::
+* STCS Tools::
+* STCA Add-ons::
+* Building and Installing::
+* Internationalization::
+* Plugins::
+* Copying::
+* GNU Free Documentation License::
+* GNU General Public License::
+* GNU Lesser General Public License::
+@end menu
+
+@node Introduction
+@unnumbered Introduction
+
+When I started wiring house plants with
+@command{starter-configurable-service} (@acronym{STCS}), I needed small
+helpers that were not part of the main service: a clock source, a solar
+position estimate, and later a way to inspect the plant database without
+opening a raw @acronym{SQL} client.  Those pieces should ship with the
+same packaging discipline as the rest of @acronym{STARTER}, but they
+must not force every destination package to grow a kitchen-sink
+tarball.
+
+@command{starter-addons} is that companion package.  Add-ons are
+organized by @emph{destination} (the @acronym{STARTER} package they
+serve) and then by @emph{category} (for example @code{tools} or
+@code{plugins}).  Today the package ships:
+
+@itemize
+@item
+@command{starter-db} for @command{starter-core} --- a plant-level
+database explorer (@pxref{starter-db}).
+@item
+@command{current-time} and @command{sun-position} for @acronym{STCS} ---
+short-lived commands that print a single @acronym{JSON} object for
+@code{process-transport} (@pxref{STCS Tools}).
+@end itemize
+
+Trees for out-of-tree plugins (shared modules) and for
+@command{starter-configurable-adapter} (@acronym{STCA}) are reserved;
+version @value{VERSION} does not yet ship plugin @code{.so} modules.
+
+@acronym{STARTER} (@emph{Simple distribuTed smART conTrollER}) remains
+the automation brain in @command{starter-core}.  This package only
+adds optional helpers around it.
+
+I distribute @emph{executables} under the @acronym{GPL} version 3 or
+later (@pxref{GNU General Public License}) and @emph{libraries} (when
+present) under the @acronym{LGPL} version 3 or later
+(@pxref{GNU Lesser General Public License}).  This manual is under the
+@acronym{FDL} (@pxref{GNU Free Documentation License}).  Every shipped
+component lists its author and license in @ref{Components}.
+
+@node Layout
+@chapter Layout
+
+Source directories use destination then category:
+
+@example
+starter-core/tools/
+starter-configurable-service/tools/
+starter-configurable-service/plugins/
+starter-configurable-adapter/tools/
+starter-configurable-adapter/plugins/
+po/
+@end example
+
+Install paths:
+
+@table @asis
+@item Tools (executables)
+@file{$bindir} (typically @file{/usr/local/bin})
+@item Plugins (shared modules)
+@file{$libdir/starter/@var{component}/plugins/}
+@item Message catalogs
+gettext domain @code{starter-addons} under @file{$localedir}
+@item pkg-config
+@file{starter-addons.pc} under @file{$libdir/pkgconfig}
+@end table
+
+@node Components
+@chapter Components
+
+Each component below is authored by Christian Brunello
+(@email{brncrs@@gmail.com}) unless a future contributor is listed.
+License policy for this package:
+
+@itemize
+@item
+@strong{Executables} --- GNU General Public License version 3 or later.
+@item
+@strong{Libraries} (shared or static) --- GNU Lesser General Public
+License version 3 or later.
+@item
+@strong{This manual} --- GNU Free Documentation License 1.3 or later.
+@end itemize
+
+Version @value{VERSION} ships only executables (no library artifact yet).
+Future out-of-tree plugin modules will be treated as libraries
+(@acronym{LGPL}) unless documented otherwise at the component.
+
+@float Table,tab:components
+@caption{Shipped and reserved components}
+@multitable @columnfractions .28 .22 .20 .30
+@headitem Component @tab Kind @tab License @tab Author
+@item @command{starter-db}
+@tab executable
+@tab @acronym{GPL}-3.0-or-later
+@tab Christian Brunello
+@item @command{current-time}
+@tab executable
+@tab @acronym{GPL}-3.0-or-later
+@tab Christian Brunello
+@item @command{sun-position}
+@tab executable
+@tab @acronym{GPL}-3.0-or-later
+@tab Christian Brunello
+@item @acronym{STCS} / @acronym{STCA} plugins (reserved)
+@tab library (@code{.so})
+@tab @acronym{LGPL}-3.0-or-later (planned)
+@tab Christian Brunello
+@end multitable
+@end float
+
+Full license texts: @ref{GNU General Public License},
+@ref{GNU Lesser General Public License},
+@ref{GNU Free Documentation License}.  Source trees also ship
+@file{COPYING} (@acronym{GPL}) and @file{COPYING.LESSER} (@acronym{LGPL}).
+
+@node Core Tools
+@chapter Core Tools
+
+Programs in this chapter install under @file{$bindir} when the
+@command{starter-core} category is enabled at configure time.
+
+@menu
+* starter-db::
+@end menu
+
+@node starter-db
+@section @command{starter-db}
+
+@table @asis
+@item Author
+Christian Brunello (@email{brncrs@@gmail.com})
+@item License
+GNU General Public License version 3 or later
+(@pxref{GNU General Public License})
+@item Kind
+Executable (@file{$bindir/starter-db})
+@end table
+
+@command{starter-db} inspects the @acronym{STARTER} plant MySQL schema
+(@code{labels}, @code{history}, @code{stats} --- the plant tables used by
+@command{starter-core}).  It does @emph{not} expose raw @acronym{SQL},
+does not query host-ops tables such as @code{health_checks}, and does
+not link @code{libstarter-core} (no write queue / plant affinity).  It
+links GLib and @code{mysqlclient} via the destination package's
+dependency set.
+
+@menu
+* starter-db Invoking::
+* starter-db Connection::
+* starter-db Language::
+* starter-db Formats::
+@end menu
+
+@node starter-db Invoking
+@subsection Invoking
+
+@example
+starter-db [connect-opts] [-c '@var{stmt}; @dots{}'] [-f @var{file}] [--format=@var{fmt}]
+@end example
+
+@table @option
+@item --host / --port / --user / --password / --database
+Initial connection seeds (@pxref{starter-db Connection}).
+@item --format=@var{fmt}
+@code{table} (default), @code{csv}, @code{json}, or @code{xml}.
+@item -c @var{stmt}
+Run statements and exit (batch, fail-fast).
+@item -f @var{file}
+Run statements from a file.
+@item -V / --version
+Print version and license blurb; no connect.
+@item --help
+Option help (gettext).
+@end table
+
+With no @option{-c}/@option{-f} and a @acronym{TTY} on stdin, the tool
+enters an interactive @acronym{REPL} (prompt @samp{starter-db>}).
+Redirected stdin is batch mode.
+
+@node starter-db Connection
+@subsection Connection
+
+Parameters start from the command line and/or GSettings schema
+@code{org.starter.core}:
+
+@multitable @columnfractions .35 .65
+@headitem Flag @tab GSettings key
+@item @option{--host} @tab @code{db-host}
+@item @option{--port} @tab @code{db-port}
+@item @option{--user} @tab @code{db-user}
+@item @option{--password} @tab @code{db-pass}
+@item @option{--database} @tab @code{db-name}
+@end multitable
+
+There is no hardcoded default host and no credentials file.  The first
+statement that needs MySQL opens (or reopens) the connection; if any of
+host/port/user/password/database is still unset, the tool reports an
+error.  In-language @code{SET} / @code{CONNECT} / @code{DISCONNECT}
+change the session (@pxref{starter-db Language}).
+
+@node starter-db Language
+@subsection Language
+
+Keywords are English and case-insensitive.  Names and times use
+@code{"@dots{}"} or @code{'@dots{}'} (times @acronym{UTC}:
+@code{"2026-11-15"} or @code{"2026-11-15T06:00:00"}).  Statements end
+with @samp{;}.
+
+@subheading Session
+
+@example
+SET HOST "192.168.1.2";
+SET PORT 3306;
+SET USER "writer";
+SET PASSWORD "secret";
+SET DATABASE "STARTER";
+SET FORMAT csv;
+SHOW CONNECTION;
+CONNECT;
+DISCONNECT;
+PING;
+@end example
+
+@code{SHOW CONNECTION} prints host/port/user/database and whether the
+password is @samp{set}/@samp{unset} (never the secret itself).
+
+@subheading Explore
+
+@example
+LIST SERVICES;
+LIST SERVICES MATCHING "Core";
+STATISTICS;
+STATISTICS OF "ST:Core";
+LIST INPUTS;
+LIST OUTPUTS MATCHING "T01";
+DESCRIBE INPUT "T01:temp_current";
+READ INPUT "T01:temp_current" SINCE "2026-11-15" LAST 20;
+LATEST INPUTS;
+LATEST OUTPUT "Lamp:on";
+RELATE INPUT "a", OUTPUT "b" SINCE "2026-11-15T06:00:00" LAST 50;
+HELP;
+HELP dump;
+QUIT;
+@end example
+
+@code{READ} / @code{RELATE} accept optional @code{SINCE} / @code{UNTIL} /
+@code{LAST @var{n}} (@code{LAST} defaults to 100 for @code{READ}).
+@code{RELATE} returns @emph{long} rows (@code{time}, @code{kind},
+@code{name}, @code{value}).
+
+@subheading DUMP
+
+Bulk export still in plant terms:
+
+@example
+DUMP SERVICES MATCHING /^ST:/ WITH STATS;
+DUMP STATS MATCHING /Core|Peer/;
+DUMP INPUTS MATCHING /T01/ WITH LABELS WITH HISTORY SINCE "2026-11-01" LAST 500;
+DUMP OUTPUTS MATCHING /Light$/ WITH HISTORY LAST 200;
+@end example
+
+@code{MATCHING} accepts @code{/@var{regex}/} (POSIX @acronym{ERE}) or a
+substring string.  @code{WITH HISTORY} defaults @code{LAST} to 1000 when
+omitted.
+
+There is no @code{SHOW TABLES}, no schema dump, and no write /
+@code{DELETE} path in the language.
+
+@node starter-db Formats
+@subsection Result formats
+
+@table @code
+@item table
+Aligned columns (default, interactive-friendly).
+@item csv
+Comma-separated with header row.
+@item json
+One @acronym{JSON} object per result row (stream of objects).
+@item xml
+Simple element-per-row markup.
+@end table
+
+Override with @option{--format} or @code{SET FORMAT}.
+
+@node STCS Tools
+@chapter STCS Tools
+
+Both programs install under @file{$bindir} when the
+@command{starter-configurable-service} category is enabled.
+@acronym{STCS} typically invokes them through the
+@code{process-transport} plugin and maps fields with
+@code{json-reader}.
+
+@menu
+* current-time::
+* sun-position::
+@end menu
+
+@node current-time
+@section @command{current-time}
+
+@table @asis
+@item Author
+Christian Brunello (@email{brncrs@@gmail.com})
+@item License
+GNU General Public License version 3 or later
+(@pxref{GNU General Public License})
+@item Kind
+Executable (@file{$bindir/current-time})
+@end table
+
+Prints the local wall clock as a single @acronym{JSON} object on
+standard output (no mandatory options beyond @option{--version} /
+@option{--help}).
+
+@example
+$ current-time
+@{"year": 2026, "month": 10, "day": 13, "hour": 14, "minute": 30,
+ "second": 0, "dayMinutes": 870, "daySeconds": 52200,
+ "unix": 1791893400, "UTCOffset": 7200000000, "timezone": "CEST"@}
+@end example
+
+Fields include calendar components, minutes/seconds since local midnight,
+Unix time, @acronym{UTC} offset (as returned by GLib), and a timezone
+abbreviation.
+
+Typical @acronym{STCS} binding:
+@code{<command>/usr/local/bin/current-time</command>}
+inside a @code{process-transport} (site overlay often named
+@file{current-time.xml}).
+
+@node sun-position
+@section @command{sun-position}
+
+@table @asis
+@item Author
+Christian Brunello (@email{brncrs@@gmail.com})
+@item License
+GNU General Public License version 3 or later
+(@pxref{GNU General Public License})
+@item Kind
+Executable (@file{$bindir/sun-position})
+@end table
+
+Estimates solar azimuth and elevation for a given latitude/longitude at
+the current local time (converted to @acronym{UTC} for the calculation).
+Needs @code{libm} at build time; skip with @option{--disable-sun-position}.
+
+Mandatory options:
+
+@table @option
+@item --latitude=@var{LAT} / @option{-a} @var{LAT}
+Reference latitude in degrees.
+@item --longitude=@var{LON} / @option{-o} @var{LON}
+Reference longitude in degrees.
+@end table
+
+@example
+$ sun-position --latitude 45.223 --longitude 11.999
+@{"timestamp": 1791893400, "latitude": 45.223000, "longitude": 11.999000,
+ "azimuth": 204.360031, "elevation": 46.287419@}
+@end example
+
+@itemize @bullet
+@item @code{azimuth} --- degrees from north (0@math{^\circ} = north, 180@math{^\circ} = south).
+@item @code{elevation} --- degrees above the horizon.
+@end itemize
+
+Typical @acronym{STCS} use: site overlay @file{sun-position.xml} with
+@code{process-transport} polling on a cron expression and binding
+@code{SUN:azimuth} / @code{SUN:elevation}.
+
+@node STCA Add-ons
+@chapter STCA Add-ons
+
+The @file{starter-configurable-adapter/} tree is a scaffold for future
+@acronym{STCA} tools and plugins.  Version @value{VERSION} does not ship
+binaries there.  When plugins appear, each module will document author
+and license in this chapter (default policy: @acronym{LGPL} for
+libraries, @acronym{GPL} for executables; author Christian Brunello
+unless noted).
+
+@node Building and Installing
+@chapter Building and Installing
+
+Prerequisites: Autotools, pkg-config, @command{makeinfo}, gettext, and
+the destination packages for each enabled category.  Enabling a category
+requires the matching pkg-config module (@code{starter-core},
+@code{starter-configurable-service},
+@code{starter-configurable-adapter}); its @code{Requires} /
+@code{Requires.private} become available to that category's tools.
+
+Extra tools:
+
+@itemize
+@item
+@command{starter-db} --- flex, bison (and mysqlclient via core deps);
+@option{--disable-starter-db}.
+@item
+@command{sun-position} --- @code{libm}; @option{--disable-sun-position}.
+@end itemize
+
+@example
+$ autoreconf -i          # regenerate build files
+$ ./configure --prefix=/usr/local
+$ make
+$ sudo make install
+@end example
+
+Categories default to @samp{auto}: enabled when the matching
+pkg-config module is installed, otherwise skipped.
+
+@table @option
+@item --enable-core / --disable-core
+Force or skip @command{starter-core} add-ons.
+@item --enable-configurable-service / --disable-configurable-service
+Force or skip @acronym{STCS} add-ons.
+@item --enable-configurable-adapter / --disable-configurable-adapter
+Force or skip @acronym{STCA} add-ons.
+@item --disable-sun-position
+Skip @command{sun-position}.
+@item --disable-starter-db
+Skip @command{starter-db}.
+@end table
+
+Unit tests for @command{starter-db}:
+
+@example
+$ make -C starter-core/tools check
+@end example
+
+Build the Info manual:
+
+@example
+$ make -C doc info
+@end example
+
+Hand-written C sources follow GNU indent style (@command{indent -gnu});
+generated flex/bison outputs are not re-indented.
+
+@node Internationalization
+@chapter Internationalization
+
+User-visible messages (option descriptions, errors, @code{HELP} prose)
+use gettext domain @code{starter-addons}.  Language @emph{keywords}
+(@code{LIST}, @code{READ}, @dots{}) stay English by design.  An Italian
+catalog (@file{po/it.po}) is shipped.
+
+@node Plugins
+@chapter Plugins
+
+Directories @file{starter-configurable-service/plugins/} and
+@file{starter-configurable-adapter/plugins/} are placeholders for future
+out-of-tree shared modules (installed under
+@file{$libdir/starter/@var{component}/plugins}).  Version
+@value{VERSION} does not ship any plugin modules.
+
+When a plugin is added, this manual will give it a section with the same
+@emph{Author} / @emph{License} / @emph{Kind} table used for tools.
+Default license for plugin libraries is @acronym{LGPL}-3.0-or-later;
+author Christian Brunello unless a contributor is credited.
+
+@node Copying
+@appendix Copying
+
+@strong{Executables} in this package (@command{starter-db},
+@command{current-time}, @command{sun-position}, and any future programs)
+are free software: you can redistribute them and/or modify them under
+the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your
+option) any later version (@pxref{GNU General Public License}).
+
+@strong{Libraries} (when this package ships any, including planned
+plugin @code{.so} modules) are free software under the GNU Lesser
+General Public License version 3 or later
+(@pxref{GNU Lesser General Public License}).
+
+Author of all components shipped in version @value{VERSION}:
+Christian Brunello (@email{brncrs@@gmail.com}).
+
+This package is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the applicable
+license for more details.
+
+This manual is free documentation under the GNU Free Documentation
+License (@pxref{GNU Free Documentation License}).
+
+@node GNU Free Documentation License
+@appendix GNU Free Documentation License
+
+This manual is free documentation: you can redistribute it and/or modify
+it under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  The
+full text follows.
+
+@include fdl.texi
+
+@node GNU General Public License
+@appendix GNU General Public License
+
+The executables in this package are free software: you can redistribute
+them and/or modify them under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version.  The full text
+follows.
+
+@include gpl.texi
+
+@node GNU Lesser General Public License
+@appendix GNU Lesser General Public License
+
+Libraries in this package (when present) are free software: you can
+redistribute them and/or modify them under the terms of the GNU Lesser
+General Public License as published by the Free Software Foundation,
+either version 3 of the License, or (at your option) any later version.
+The full text follows.
+
+@include lgpl.texi
+
+@bye

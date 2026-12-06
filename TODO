@@ -1,0 +1,9 @@
+TODO for starter-addons
+=======================
+
+* Ship example STCS XML for current-time / sun-position in the tarball
+  (house overlays live in docker-build-sitedir today).
+* First out-of-tree STCS / STCA .so plugins under the plugins/ trees.
+* starter-db: wider STATISTICS column set / FORMAT-aware DUMP labels
+  sections; optional row-count warn for large WITH HISTORY.
+* Man pages (Info + gettext are primary documentation today).

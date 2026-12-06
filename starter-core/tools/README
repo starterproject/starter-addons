@@ -1,0 +1,14 @@
+tools/
+
+starter-db — plant database explorer for starter-core.
+
+Interactive / batch CLI with a small Flex/Bison language (services,
+inputs, outputs, statistics, DUMP). Connection parameters come
+from the command line and/or GSettings schema org.starter.core (db-host,
+db-port, db-user, db-pass, db-name); incomplete parameters yield an
+error. Does not link libstarter-core.
+
+Build requires flex, bison, and mysqlclient (via starter-core deps).
+Disable with --disable-starter-db.
+
+See the Texinfo chapter “starter-db” and `starter-db --help`.

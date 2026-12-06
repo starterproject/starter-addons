@@ -1,0 +1,7 @@
+plugins/
+
+Reserved for future out-of-tree starter-configurable-adapter plugins
+(shared modules installed under
+$libdir/starter/configurable-adapter/plugins).
+
+No plugins are shipped in this package yet.

@@ -1,0 +1,9 @@
+plugins/
+
+Reserved for future out-of-tree starter-configurable-service plugins
+(shared modules installed under
+$libdir/starter/configurable-service/plugins).
+
+No plugins are shipped in this package yet. Process helpers live under
+../tools/ and install to
+$libexecdir/starter/configurable-service/tools/.

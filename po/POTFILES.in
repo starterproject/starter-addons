@@ -1,0 +1,5 @@
+# List of source files containing translatable strings.
+starter-core/tools/starter-db.c
+starter-core/tools/starter-db-exec.c
+starter-core/tools/starter-db-session.c
+starter-core/tools/parse.y

@@ -1,0 +1,131 @@
+STARTER Add-ons
+===============
+
+1. OVERVIEW
+===========
+
+starter-addons packages optional helpers and (future) out-of-tree plugins
+for STARTER components.  Add-ons are organized by destination (the package
+they serve) and then by category (for example tools or plugins).
+
+Today this package ships tools for starter-configurable-service (STCS):
+short-lived commands that print a single JSON object on standard output.
+STCS invokes them through the process-transport plugin and maps fields
+with json-reader.  For starter-core it ships starter-db (plant DB
+explorer with a Flex/Bison query language).
+
+Source layout:
+
+* starter-core/tools/ — starter-db
+* starter-configurable-service/tools/ — current-time, sun-position
+* starter-configurable-service/plugins/ — reserved for future STCS .so modules
+* starter-configurable-adapter/ — add-ons for STCA (scaffold)
+* po/ — gettext catalogs (domain starter-addons)
+
+For more detail, see the technical manual in the doc directory
+(sources: starter-addons.texi). Rebuild Info with: make -C doc.
+PDF: make doc (or make -C doc pdf).
+
+2. PREREQUISITES
+================
+
+* Autotools (autoconf, automake, pkg-config)
+* Texinfo (makeinfo) — required by configure; also used to build the manual
+* Destination packages when the matching category is enabled (default: auto):
+  * starter-core
+  * starter-configurable-service (pulls Requires.private: GLib, libxml, …)
+  * starter-configurable-adapter
+* libm — for sun-position (disable with --disable-sun-position)
+* flex, bison — for starter-db (disable with --disable-starter-db)
+* gettext — message catalogs (domain starter-addons)
+
+On Debian/Ubuntu (example), after installing the destination STARTER
+packages:
+
+    sudo apt install build-essential autoconf automake pkg-config \
+      libglib2.0-dev texinfo flex bison gettext
+
+3. BUILDING FROM SOURCE
+=======================
+
+From a release tarball, configure and build directly. To regenerate the
+Autotools build files when needed:
+
+    $ autoreconf -i          # optional: regenerate Autotools files
+    $ ./configure
+    $ make
+    $ sudo make install
+
+Do not use a project-specific autogen script; autoreconf picks the host
+autoconf/automake versions correctly.
+
+Categories default to auto (enable if the matching starter-*.pc is present).
+Force on/off:
+
+    --enable-core / --disable-core
+    --enable-configurable-service / --disable-configurable-service
+    --enable-configurable-adapter / --disable-configurable-adapter
+
+Tools with extra deps beyond the destination starter package:
+
+    --disable-sun-position   # needs libm
+    --disable-starter-db     # needs flex/bison (+ mysqlclient via core)
+
+Process helpers install to $bindir (default /usr/local/bin):
+
+* current-time
+* sun-position
+* starter-db
+
+Documentation (Info):
+
+    $ make -C doc
+
+After make install, starter-addons.pc is under $libdir/pkgconfig.
+
+4. RUNNING
+==========
+
+    $ current-time
+    $ current-time --version
+    $ sun-position --latitude 45.22 --longitude 12.0
+    $ sun-position --version
+    $ sun-position --help
+    $ starter-db --version
+    $ starter-db -c 'HELP;'
+    $ starter-db --host HOST --user U --password P --database STARTER \
+        -c 'LIST SERVICES;'
+
+House STCS overlays typically use:
+
+    <command>/usr/local/bin/current-time</command>
+    <command>/usr/local/bin/sun-position</command>
+
+See the manual for JSON field details and the starter-db language.
+
+
+5. CHANGE HISTORY
+=================
+
+User-visible changes are summarized in the NEWS file. The ChangeLog
+file records a chronological list of significant changes.
+
+6. LICENSE
+==========
+
+Policy (documented per component in the Texinfo manual):
+
+* Executables (starter-db, current-time, sun-position, …) — GNU GPL
+  version 3 or later (COPYING).
+* Libraries / plugin .so modules (when shipped) — GNU LGPL version 3 or
+  later (COPYING.LESSER).
+* This manual — GNU Free Documentation License (doc/fdl.texi).
+
+Author of all components in this release: Christian Brunello
+<brncrs@gmail.com>. See AUTHORS and the Components chapter of the
+manual.
+
+7. AUTHORS
+==========
+
+See the AUTHORS file for a complete list of contributors.

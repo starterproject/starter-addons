@@ -1,0 +1,8 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+libexecdir=@libexecdir@
+
+Name: @PACKAGE_NAME@
+Description: STARTER add-ons (helpers and future plugins for starter-core, starter-configurable-service, …)
+Version: @PACKAGE_VERSION@
